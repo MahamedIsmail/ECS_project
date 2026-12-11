@@ -18,7 +18,7 @@ WORKDIR /app
 
 COPY --from=Build_stage /usr/local/lib/python3.13/site-packages /python_packages
 
-EXPOSE 80
+EXPOSE 8080
 
 COPY --from=Build_stage  /app   .
 
@@ -31,8 +31,7 @@ CMD [ "python","Healthchecker.py" ]
 # Enterypoint is python3 , cmd is argument to python3, so we can run python3 -m gunicorn --access-logfile= etc .. 
 # gunicorn enterypoint did not work with distroless image beacse i could find the gunicorn path in the distroless image. So we run gunicorn as a module with python3 -m gunicorn.
 
-CMD ["-m", "gunicorn", "--access-logfile=-","-b"," 0.0.0.0:80","main:app"] 
+CMD ["-m", "gunicorn", "--access-logfile=-","-b"," 0.0.0.0:8080","main:app"] 
 
 
-# remove --debug in production, and run wiht gunicorn or waitress for production deployment.
-# change to distroless python image for production deployment.
+
